@@ -1,0 +1,63 @@
+"""
+COMP.CS.100 Programming 1
+Code template for  tourist dictionary.
+"""
+
+def main():
+    english_spanish = {"hey": "hola", "thanks": "gracias", "home": "casa"}
+
+    while True:
+        command = input("[W]ord/[A]dd/[R]emove/[erP]rint/[T]ranslate/[Q]uit: ")
+
+        if command == "W":
+
+            word_t = input("Enter the word to be translated: ")
+            if word_t in english_spanish:
+                print(f"{word_t} in Spanish is {english_spanish[word_t]}")
+            else:
+                print("The word", word_t, "could not be found from the dictionary.")
+
+        elif command == "A":
+            word_e = input("Give the word to be added in English: ")
+            word_s = input("Give the word to be added in Spanish: ")
+            added_dic = {word_e: word_s}
+            english_spanish.update(added_dic)
+
+        elif command == "R":
+
+            word_r = input("Give the word to be removed: ")
+            if word_r in english_spanish:
+                del english_spanish[word_r]
+            else:
+                print("The word hey could not be found from the dictionary.")
+
+        elif command == "P":
+
+            for word in sorted(english_spanish):
+                print(f"{word} {english_spanish[word]}")
+
+        elif command == "T":
+
+            text = []
+            text = input("Enter the text to be translated into Spanish: ")
+            text = text.split()
+            index = 0
+            print("The text, translated by the dictionary:")
+            for index in range(len(text)):
+                if text[index] in english_spanish:
+                    print(english_spanish[text[index]], end=" ")
+
+                else:
+                    print(text[index], end=" ")
+
+            print()
+
+        elif command == "Q":
+            print("Adios!")
+            return
+
+        else:
+            print("Unknown command, enter W, A, R, P, T or Q!")
+
+if __name__ == "__main__":
+    main()
